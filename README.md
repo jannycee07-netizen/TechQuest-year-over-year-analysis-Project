@@ -1,5 +1,5 @@
 
-# ROAR NIGERIA HUB
+TechQuest Academy Capstone Project Two
 ## Project 1: Online Retail Sales Performance Analysis
 
 **Programme:** Data Analytics Capstone  
