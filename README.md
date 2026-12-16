@@ -1,525 +1,383 @@
+# TECHQUEST CAPSTONE PROJECT
 
-TechQuest Academy Capstone Project Two
-## Project 1: Online Retail Sales Performance Analysis
+# PROJECT 2: YEAR-OVER-YEAR RETAIL SALES TRENDS ANALYSIS
 
-**Programme:** Data Analytics Capstone  
-**Institution:** TechQuest Academy  
-**Project:** Project 1  
-**Prepared by:** Eze Jane Chinyere  
-**Dataset:** UCI Online Retail Dataset  
-**Analysis Period:** 1 December 2010 – 9 December 2011
+**A Python-Based Retail Data Analytics Project**
 
 ---
 
 ## 1. Project Overview
 
-This project focuses on analysing historical online retail transaction data to understand business sales performance, identify trends and generate insights that can support better business decisions.
+This project focuses on analysing historical retail transaction data to understand how sales performance changes over time. Using Python, the project examines revenue trends, order activity, average order value, seasonal patterns, product performance and country-level sales performance.
 
-The analysis examines revenue performance, order volume, average order value, seasonal sales patterns, product performance and country-level sales performance.
+The analysis uses the **Online Retail II dataset** from the UCI Machine Learning Repository. It contains transaction records from a UK-based online retail business covering two years of trading activity.
 
-In addition to the core assignment objectives, I extended the project by developing a time-series forecasting model to estimate future daily revenue based on historical sales patterns.
+The main purpose is to compare sales performance across different periods, identify growth and decline patterns, understand changes in customer purchasing activity, and develop practical recommendations that can support business planning and inventory decisions.
 
-The project demonstrates how data analytics can transform raw transaction records into meaningful business insights that support revenue monitoring, inventory planning, product evaluation and market development.
+The project was completed using Python, with data analysis and visualisation documented through a Jupyter Notebook. A monthly sales trends dashboard was also developed in Python to present the time-based analysis.
 
 ## 2. Business Problem
 
-An online retail business generates transaction records whenever customers purchase products through its online store.
+Retail businesses generate large volumes of transaction data, but raw sales records do not automatically explain how a business is performing.
 
-However, raw transaction records do not automatically explain how the business is performing.
+Without proper analysis, management may struggle to identify:
 
-The business needs to understand:
+- Whether revenue is increasing or declining over time.
+- Which months generate the highest and lowest sales.
+- Whether order volumes are growing alongside revenue.
+- How average order value changes across periods.
+- Which products are improving, declining or maintaining consistent performance.
+- Which countries contribute more or less to overall sales.
+- Whether seasonal patterns influence customer purchasing behaviour.
+- How historical sales trends can support inventory and business planning.
 
-- How much revenue is being generated?
-- Which months record the highest and lowest revenue?
-- How many orders are being processed?
-- What is the average value of each order?
-- Which products contribute most to revenue and sales volume?
-- Which countries generate the most revenue?
-- Are there identifiable seasonal or weekly sales patterns?
-- How can historical sales data support future revenue planning?
-
-This project addresses these questions through data cleaning, exploratory data analysis, visualisation and predictive analytics.
+This project addresses these questions by transforming historical transaction records into meaningful sales performance insights.
 
 ## 3. Project Objectives
 
-The project was designed around the following assignment objectives:
+The project was designed to achieve the following objectives:
 
-1. **Monthly Revenue Analysis:** Analyse monthly revenue trends and identify the months with the highest and lowest sales.
+1. **Monthly Revenue Analysis:** Examine monthly revenue and identify changes in sales performance over time.
+2. **Annual Revenue Analysis:** Compare revenue across the years represented in the dataset.
+3. **Year-over-Year Performance:** Calculate revenue growth or decline between comparable periods.
+4. **Order Volume Analysis:** Examine transaction and order activity across different months and years.
+5. **Average Order Value:** Evaluate the average revenue generated per order and how it changes over time.
+6. **Seasonal Sales Analysis:** Identify recurring sales patterns and periods of stronger or weaker performance.
+7. **Product Performance Analysis:** Compare product revenue and sales quantities to identify products with improving, declining or consistent performance.
+8. **Country Performance Analysis:** Compare sales contributions across countries and identify changes in market performance.
+9. **Data Visualisation:** Communicate the results through Python charts and a monthly sales trends dashboard.
+10. **Business Recommendations:** Translate the findings into practical recommendations for sales planning, product management and inventory decisions.
 
-2. **Order Volume Analysis:** Examine the number of orders and understand transaction activity across the analysis period.
+## 4. Dataset Source and Description
 
-3. **Average Order Value (AOV):** Calculate the average revenue generated per order.
+**Dataset:** Online Retail II
 
-4. **Seasonal Sales Patterns:** Identify patterns in sales performance over time and examine changes in trading activity.
+**Researcher:** Daqing Chen (2012)
 
-5. **Product Performance:** Analyse products based on revenue generated and quantities sold.
+**Source:** UCI Machine Learning Repository
 
-6. **Country Performance:** Identify the countries contributing the most to total revenue and sales volume.
+**Dataset link:** https://archive.ics.uci.edu/dataset/502/online+retail+ii
 
-7. **Business Recommendations:** Use the findings to provide recommendations that can support business performance, inventory planning and decision-making.
+The dataset contains approximately **1,067,371 transaction records**, covering the period:
 
-### Additional Project Extension
+- Start date: 1 December 2009
+- End date: 9 December 2011
 
-8. **Predictive Analytics:** Develop and evaluate a time-series forecasting model using historical daily revenue to generate a 30-day revenue forecast.
+The dataset provides historical transaction information for a UK-based, non-store online retailer.
 
-## 4. Dataset and Source
-
-The project uses the **Online Retail Dataset** provided by the UCI Machine Learning Repository.
-
-- Dataset: Online Retail
-- Original file: `online_retail.xlsx`
-- Original records: 541,909
-- Original fields: 8
-- Analysis period after cleaning: 1 December 2010 – 9 December 2011
-
-**Dataset source:**
-
-[UCI Machine Learning Repository – Online Retail Dataset](https://archive.ics.uci.edu/dataset/352/online+retail)
-
-The dataset contains transaction-level information, including:
+### Dataset fields
 
 | Column | Description |
 |---|---|
-| InvoiceNo | Transaction or invoice number |
+| Invoice | Transaction or invoice reference |
 | StockCode | Product identification code |
 | Description | Product description |
 | Quantity | Number of units purchased |
-| InvoiceDate | Date and time of transaction |
-| UnitPrice | Price per unit |
-| CustomerID | Customer identification number |
-| Country | Customer's country |
+| InvoiceDate | Date and time of the transaction |
+| Price | Unit price of the product |
+| Customer ID | Customer identification number |
+| Country | Country associated with the transaction |
 
-A new field, `Revenue`, was created during data preparation.
+The dataset supports analysis of sales revenue, order activity, product performance, country performance and changes in sales over time.
 
-Revenue = Quantity × UnitPrice
+## 5. Tools and Technologies Used
 
-## 5. Tools and Technologies
+The project was completed using Python-based data analytics tools.
 
-The following tools and Python libraries were used:
-
-| Tool | Purpose |
+| Tool / Technology | Purpose |
 |---|---|
-| Google Sheets | Initial dataset inspection and spreadsheet review |
-| Python | Data cleaning, transformation, analysis and forecasting |
-| Jupyter Notebook | Interactive analysis and documentation |
-| Pandas | Data manipulation, cleaning and aggregation |
-| NumPy | Numerical calculations |
-| Matplotlib | Data visualisation |
-| Statsmodels | Time-series forecasting |
+| Python | Main programming language for data analysis |
+| Jupyter Notebook | Development environment for documenting and executing the analysis |
+| Pandas | Data loading, inspection, cleaning, transformation and aggregation |
+| NumPy | Numerical operations and analytical calculations |
+| Matplotlib | Data visualisation and presentation of sales trends |
+| Python Dashboard | Presentation of monthly sales trends and performance indicators |
 
-**Project scope clarification:** MySQL data import was attempted, but SQL analysis was not completed. Power BI was explored, but a final Power BI dashboard was not completed. They are not presented as completed project deliverables.
+**Note:** This project was completed in Python. SQL/MySQL was not used as part of the completed analysis, and Power BI is not being presented as a completed deliverable.
 
-## 6. Project Methodology
+## 6. Project Workflow
 
 The project followed a structured data analytics workflow.
 
-### Step 1: Data Loading and Understanding
+### Stage 1: Data Collection and Loading
 
-- Loaded the original Excel dataset.
-- Examined the dataset structure and dimensions.
-- Reviewed column names and data types.
-- Inspected sample records.
-- Identified the fields required for the analysis.
+- Obtained the Online Retail II dataset from the UCI Machine Learning Repository.
+- Loaded the Excel workbook into the Python environment.
+- Used Pandas to read the dataset and prepare it for inspection.
+- Examined the available sheets and transaction records.
 
-### Step 2: Data Cleaning and Preparation
+### Stage 2: Data Understanding and Inspection
 
-The original dataset contained duplicate transactions, missing values, cancelled invoices and invalid transaction records.
+Initial inspection was carried out to understand the structure and quality of the dataset.
 
-The following cleaning activities were performed:
+The inspection covered:
 
-- Removed duplicate records.
-- Replaced missing product descriptions with `Unknown`.
-- Retained missing CustomerID values because customer identification was not required for every analysis.
-- Created a Revenue column using Quantity multiplied by UnitPrice.
-- Excluded cancelled invoices.
-- Excluded records with zero or negative quantities.
-- Excluded records with negative unit prices.
+- Dataset dimensions.
+- Column names.
+- Data types.
+- Missing values.
+- Duplicate records.
+- Transaction dates.
+- Product descriptions.
+- Quantity and price fields.
+- Country information.
 
-### Data Cleaning Summary
+### Stage 3: Data Cleaning and Preparation
 
-| Cleaning activity | Result |
-|---|---:|
-| Original records | 541,909 |
-| Duplicate records removed | 5,268 |
-| Records after duplicate removal | 536,641 |
-| Cancelled invoice records identified and excluded | 9,251 |
-| Zero/negative quantity records identified | 10,587 |
-| Negative price records identified | 2 |
-| Combined unique records excluded after duplicate removal | 10,589 |
-| Final cleaned records | 526,052 |
-| Final columns | 9 |
+The data preparation process focused on improving the reliability of the transaction records before analysis.
 
-The exclusion categories overlap, so the combined number of unique excluded records is 10,589 rather than the sum of the individual category counts.
+The cleaning workflow examined:
 
-**Final dataset:** 526,052 rows × 9 columns.
+- Missing values.
+- Duplicate transaction records.
+- Invalid or inconsistent data types.
+- Transaction date formatting.
+- Quantity and price values.
+- Cancelled transactions.
+- Data consistency required for revenue and order calculations.
 
-The cleaned dataset was saved as `retail.csv`.
+Cleaning decisions were made based on the dataset and the requirements of the analysis. The final notebook should be used as the source of truth for the exact number of records removed, retained or transformed.
 
-### Data Validation
+### Stage 4: Data Transformation
 
-After cleaning:
+The transaction data was prepared for time-based and business performance analysis.
 
-- No duplicate records remained.
-- Missing CustomerID values were retained (133,320).
-- Other cleaned columns had no missing values.
-- No cancelled invoices remained.
-- No nonpositive quantities remained.
-- No negative unit prices remained.
+The analytical preparation included:
 
-## 7. Exploratory Data Analysis (EDA)
+- Extracting year information from transaction dates.
+- Extracting month information.
+- Organising transactions into monthly and annual periods.
+- Calculating revenue from transaction quantities and unit prices.
+- Aggregating transaction records to measure monthly and yearly performance.
+- Preparing product-level and country-level summaries.
+- Preparing comparable periods for year-over-year analysis.
 
-The exploratory analysis examined the overall sales performance and the key factors contributing to revenue.
+### Stage 5: Exploratory Data Analysis (EDA)
 
-### 7.1 Overall Sales Performance
+Exploratory data analysis was used to understand the distribution of sales and identify patterns within the historical records.
 
-The following key performance indicators were calculated:
+The analysis examined revenue, order activity, average order value, monthly performance, product performance, country performance and seasonal behaviour.
 
-| KPI | Result |
-|---|---:|
-| Total Revenue | £10,642,110.80 |
-| Total Quantity Sold | 5,645,017 |
-| Unique Orders | 20,726 |
-| Average Order Value | £513.47 |
+## 7. Key Areas of Analysis
 
-**Average Order Value calculation:**
+### 7.1 Monthly Revenue Analysis
 
-Revenue was first summed for each invoice. The average of the resulting invoice totals was then calculated.
+Monthly revenue analysis examined how sales changed throughout the period covered by the dataset.
 
-This ensures that AOV represents the average value of an order rather than the average value of an individual transaction line.
+The analysis was used to:
 
-### 7.2 Monthly Revenue Analysis
+- Identify high-performing months.
+- Identify low-performing months.
+- Examine changes in revenue from one month to another.
+- Observe periods of increasing or declining sales.
+- Understand the monthly sales pattern across the available years.
 
-Monthly revenue was calculated to understand how sales performance changed throughout the analysis period.
+### 7.2 Annual Revenue Analysis
 
-| Month | Revenue |
-|---|---:|
-| December 2010 | £821,452.73 |
-| January 2011 | £689,811.61 |
-| February 2011 | £522,545.56 |
-| March 2011 | £716,215.26 |
-| April 2011 | £536,968.49 |
-| May 2011 | £769,296.61 |
-| June 2011 | £760,547.01 |
-| July 2011 | £718,076.12 |
-| August 2011 | £757,841.38 |
-| September 2011 | £1,056,435.19 |
-| October 2011 | £1,151,263.73 |
-| November 2011 | £1,503,866.78 |
-| December 2011* | £637,790.33 |
+Annual revenue analysis compared the overall sales performance of the years represented in the dataset.
 
-**Key findings:**
+The purpose was to understand:
 
-- November 2011 recorded the highest monthly revenue at £1.50 million.
-- February 2011 recorded the lowest monthly revenue at approximately £522,545.56.
-- Revenue increased significantly between September and November.
-- The late-year increase suggests a possible seasonal sales uplift.
+- Which year generated higher revenue.
+- Whether annual revenue increased or declined.
+- The scale of the difference between annual performance.
+- What the comparison suggests about the business's overall sales direction.
 
-*December 2011 is incomplete because the dataset ends on 9 December.*
+### 7.3 Year-over-Year (YoY) Growth Analysis
 
-### 7.3 Order Volume Analysis
+Year-over-year analysis was used to compare performance across corresponding periods in different years.
 
-Order volume was measured using the number of unique invoice numbers.
+The percentage change was calculated using:
 
-**Total unique orders: 20,726.**
+**YoY Growth (%) = ((Current Period Revenue - Previous Period Revenue) / Previous Period Revenue) × 100**
 
-This analysis provides an understanding of transaction activity across the business.
+A positive result indicates revenue growth, while a negative result indicates a decline.
 
-Order volume is an important performance measure because revenue growth can result from an increase in the number of orders, an increase in average order value, or both.
+This analysis helps distinguish actual changes in performance from ordinary month-to-month fluctuations.
 
-### 7.4 Average Order Value Analysis
+### 7.4 Order Volume Analysis
 
-The calculated Average Order Value was:
+Order volume analysis examined the number of transactions recorded across different months and years.
 
-**£513.47**
+It helps determine:
 
-This represents the average revenue generated per unique invoice.
+- Whether transaction activity increased or decreased.
+- Which periods recorded higher order volumes.
+- Whether revenue changes occurred alongside changes in order activity.
+- Whether the business generated more sales through increased order frequency or higher transaction value.
 
-Monitoring AOV alongside order volume helps businesses understand whether changes in revenue are driven by transaction frequency or the average value of customer orders.
+### 7.5 Average Order Value (AOV) Analysis
 
-### 7.5 Seasonal Sales Patterns
+Average order value measures the average revenue generated per unique order.
 
-Daily revenue was examined to identify weekday trading patterns.
+**AOV = Total Revenue / Number of Unique Orders**
 
-The dataset contained 305 dates with recorded sales across a continuous period of 374 calendar days.
+The analysis helps evaluate changes in average transaction value and provides additional context when interpreting revenue and order-volume trends.
 
-A continuous daily revenue series was created, with zero values assigned to dates without recorded sales.
+### 7.6 Seasonal Sales Analysis
 
-#### Average Daily Revenue by Weekday
+Seasonal analysis explored recurring patterns in sales activity.
 
-| Weekday | Average Daily Revenue | Zero-revenue dates |
-|---|---:|---:|
-| Monday | £33,505.32 | 6 / 53 |
-| Tuesday | £41,050.95 | 1 / 53 |
-| Wednesday | £34,205.08 | 1 / 54 |
-| Thursday | £40,727.64 | 1 / 54 |
-| Friday | £34,027.23 | 4 / 54 |
-| Saturday | £0.00 | 53 / 53 |
-| Sunday | £15,222.47 | 3 / 53 |
+The purpose was to identify periods of stronger and weaker sales and examine whether certain months consistently experienced changes in revenue or order activity.
 
-**Key findings:**
+These observations can help businesses plan promotional campaigns, stock availability and purchasing decisions around historical demand patterns.
 
-- Saturday recorded zero revenue on all 53 Saturdays.
-- This suggests that the business was likely closed or did not trade on Saturdays.
-- Tuesday and Thursday recorded the highest average daily revenue.
-- Sunday recorded lower average daily revenue than the other trading weekdays.
+### 7.7 Product Performance Analysis
 
-The Saturday pattern was particularly important when preparing the forecasting model.
+Product-level analysis examined how individual products performed across the available sales periods.
 
-Rather than interpreting every Saturday zero as a lack of customer demand, it was treated as a likely non-trading pattern.
+The analysis considered:
 
-### 7.6 Product Performance Analysis
-
-Products were examined using two measures:
-
-- Revenue generated.
+- Revenue generated by products.
 - Quantity sold.
+- Changes in product performance over time.
+- Products showing improving performance.
+- Products experiencing declining performance.
+- Products maintaining relatively consistent sales activity.
 
-#### Top Products by Revenue
+This helps distinguish products that generate high revenue from products that sell in high quantities.
 
-| Product | Revenue | Quantity |
-|---|---:|---:|
-| DOTCOM POSTAGE | £206,248.77 | 708 |
-| REGENCY CAKESTAND 3 TIER | £174,156.54 | 13,862 |
-| PAPER CRAFT, LITTLE BIRDIE | £168,469.60 | 80,995 |
-| WHITE HANGING HEART T-LIGHT HOLDER | £104,284.24 | 37,584 |
-| PARTY BUNTING | £99,445.23 | 18,287 |
-| JUMBO BAG RED RETROSPOT | £94,159.81 | 48,375 |
-| MEDIUM CERAMIC TOP STORAGE JAR | £81,700.92 | 78,033 |
-| POSTAGE | £78,101.88 | 3,150 |
-| Manual | £77,750.27 | 6,990 |
-| RABBIT NIGHT LIGHT | £66,870.03 | 30,739 |
+It also provides useful information for product prioritisation and inventory planning.
 
-**Key findings:**
+### 7.8 Country Performance Analysis
 
-- DOTCOM POSTAGE recorded the highest revenue among the listed entries.
-- PAPER CRAFT, LITTLE BIRDIE recorded the highest quantity sold among the listed entries.
-- REGENCY CAKESTAND 3 TIER generated substantial revenue.
-- Revenue performance and quantity performance do not always produce the same product ranking.
+Country-level analysis compared the sales performance of the different markets represented in the dataset.
 
-An important consideration is that DOTCOM POSTAGE, POSTAGE and Manual are service or adjustment-type entries rather than ordinary merchandise.
+The analysis examined:
 
-They should be separated from merchandise when making product assortment and inventory decisions.
+- Revenue generated by each country.
+- Differences in country-level sales contributions.
+- Changes in country performance across periods.
+- Markets showing growth or decline.
+- Countries contributing more significantly to overall sales.
 
-### 7.7 Country Performance Analysis
+This provides a basis for understanding geographical sales distribution and identifying markets that may require additional attention.
 
-Country-level analysis was conducted to identify the geographic markets contributing to revenue.
+## 8. Monthly Sales Trends Dashboard
 
-#### Selected Country Results
+A monthly sales trends dashboard was developed using Python.
 
-| Country | Revenue | Quantity | Orders |
-|---|---:|---:|---:|
-| United Kingdom | £9,001,744.09 | 4,718,327 | 18,784 |
-| Netherlands | £285,446.34 | 200,937 | 95 |
-| EIRE | £283,140.52 | 147,281 | 288 |
-| Germany | £228,678.40 | 119,156 | 457 |
-| France | £209,625.37 | 112,061 | 392 |
-| Australia | £138,453.81 | 84,199 | 57 |
-| Spain | £61,558.56 | 27,944 | 90 |
-| Switzerland | £57,067.60 | 30,618 | 54 |
-| Belgium | £41,196.34 | 23,237 | 98 |
-| Sweden | £38,367.83 | 36,078 | 36 |
-| Japan | £37,416.37 | 26,016 | 19 |
-| Norway | £36,165.44 | 19,338 | 36 |
-| Portugal | £33,683.05 | 16,231 | 58 |
-| Finland | £22,546.08 | 10,704 | 41 |
-| Singapore | £21,279.29 | 5,241 | 7 |
+The dashboard provides a visual way to explore monthly retail performance and communicate changes in sales over time.
 
-**Key findings:**
+It complements the detailed analysis by bringing the monthly trend information into a more accessible presentation.
 
-- The United Kingdom generated approximately 84.6% of total cleaned revenue.
-- The Netherlands ranked second by revenue, narrowly ahead of EIRE.
-- Germany and France were also significant European markets.
-- Australia generated meaningful revenue despite having a comparatively small order count.
+**Dashboard deliverable:** Python-based monthly sales trends dashboard.
 
-The UK is clearly the dominant market in the analysed dataset.
+Add the dashboard screenshot to your repository's screenshots or visualisations folder and link it here.
 
-## 8. Predictive Analytics
+Example:
 
-Predictive analytics was added as an extension to the original assignment.
+`![Monthly Sales Trends Dashboard](screenshots/monthly_sales_trends_dashboard.png)`
 
-The objective was to use historical daily revenue to demonstrate how time-series forecasting can support future revenue planning.
+## 9. Key Findings and Business Insights
 
-### 8.1 Forecasting Preparation
+The purpose of this section is to communicate the actual findings derived from the completed analysis.
 
-The daily revenue series was prepared as follows:
+The final repository documentation should report the results produced by the Python notebook, rather than assumptions about what the dataset might show.
 
-- Dates with recorded sales: 305.
-- Continuous calendar period: 374 days.
-- Dates without recorded sales: 69.
-- Training dataset: 344 days.
-- Testing dataset: 30 days.
+The following findings should be documented using the actual analytical outputs:
 
-The data was divided chronologically:
+1. **Revenue Performance:** Report total revenue and the annual revenue comparison.
+2. **Monthly Performance:** Identify the strongest and weakest months by revenue.
+3. **Year-over-Year Growth:** Report the calculated growth or decline between comparable years.
+4. **Order Activity:** Explain the changes observed in order volume.
+5. **Average Order Value:** Report the calculated AOV and relevant changes across periods.
+6. **Seasonality:** Describe the seasonal patterns identified in the analysis.
+7. **Product Performance:** Identify the products with the strongest, weakest, improving, declining or most consistent performance, according to the analysis.
+8. **Country Performance:** Highlight the strongest and weakest markets and the changes observed across countries.
 
-**Training period:** 1 December 2010 – 9 November 2011.
-
-**Testing period:** 10 November 2011 – 9 December 2011.
-
-### 8.2 Forecasting Model
-
-The model used was:
-
-**Holt-Winters Exponential Smoothing**
-
-Model configuration:
-
-- Additive trend.
-- Additive seasonality.
-- Seasonal period: 7 days.
-
-A seven-day seasonal period was selected to account for the weekday trading pattern identified during exploratory analysis.
-
-### 8.3 Model Evaluation
-
-The model was evaluated using:
-
-- Mean Absolute Error (MAE).
-- Root Mean Squared Error (RMSE).
-- Mean Absolute Percentage Error (MAPE).
-
-| Evaluation Metric | Initial Model | After Saturday Adjustment |
-|---|---:|---:|
-| MAE | £16,896.38 | £14,410.91 |
-| RMSE | £30,349.89 | £29,576.74 |
-| MAPE | 24.14% | Not calculated |
-
-MAPE was calculated excluding zero-revenue test days because percentage error is undefined or unstable when actual revenue is zero.
-
-The Saturday adjustment improved both MAE and RMSE.
-
-### 8.4 Thirty-Day Revenue Forecast
-
-The model generated a 30-day forecast for:
-
-**10 December 2011 – 8 January 2012**
-
-| Forecast Measure | Result |
-|---|---:|
-| Total Forecast Revenue | £2,483,160.20 |
-| Average Daily Revenue | £82,772.01 |
-| Maximum Daily Revenue | £114,121.23 |
-| Minimum Daily Revenue | £0.00 |
-
-Saturday forecasts were adjusted to zero based on the observed non-trading pattern.
-
-**Important:** This is a historical illustrative forecast based on 2010–2011 transaction data. It is not a current forecast for a live business and should not be interpreted as a guaranteed revenue outcome.
-
-## 9. Key Business Insights
-
-The analysis produced the following important business insights:
-
-1. **Revenue concentration:** The United Kingdom contributed approximately 84.6% of total cleaned revenue, showing a strong dependence on the UK market.
-
-2. **Monthly performance:** November 2011 was the highest-performing full month, while February 2011 was the lowest-performing month.
-
-3. **Late-year sales growth:** Revenue increased substantially between September and November, suggesting a possible seasonal demand pattern.
-
-4. **Weekly trading behaviour:** All 53 Saturdays recorded zero revenue, indicating a likely non-trading day.
-
-5. **Product performance:** Products with the highest revenue were not necessarily those with the highest sales quantities.
-
-6. **Product classification:** Postage and manual adjustment entries affected the revenue ranking and should be separated from ordinary merchandise.
-
-7. **International markets:** The Netherlands, EIRE, Germany, France and Australia were among the important markets outside the UK.
-
-8. **Forecasting opportunity:** The weekly trading pattern provided a basis for incorporating seven-day seasonality into the forecasting model.
+*The exact figures, rankings and conclusions should be taken from the completed notebook before publishing this section as a final results summary.*
 
 ## 10. Business Recommendations
 
-Based on the findings, the following recommendations were developed.
+The analysis is intended to support practical retail business decisions.
 
-### 1. Improve Inventory Planning
+### Revenue and Sales Planning
 
-Use historical product quantities and revenue to identify products that require consistent stock availability.
+Use monthly and annual revenue trends to understand business performance, identify weaker periods and plan sales activities around historical patterns.
 
-High-volume products such as PAPER CRAFT, LITTLE BIRDIE should receive attention when planning replenishment.
+### Inventory Management
 
-### 2. Plan Around Seasonal Demand
+Use product-level sales quantities and revenue to guide stock planning. Products with consistently strong demand may require closer stock monitoring, while declining products may need further investigation before additional stock is purchased.
 
-Investigate the increase in revenue between September and November.
+### Seasonal Planning
 
-Use additional years of transaction data to establish whether the late-year increase is a recurring seasonal pattern.
+Use historical seasonal patterns to plan purchasing, promotional campaigns and stock availability ahead of periods of stronger demand.
 
-### 3. Strengthen Market Development
+### Market Development
 
-Maintain the UK as the primary market while assessing opportunities in the Netherlands, EIRE, Germany, France and Australia.
+Use country-level performance to identify markets contributing significantly to revenue and markets that may offer opportunities for further growth.
 
-Further investigation should consider profitability, customer demand and the cost of serving each market.
+### Order Value Improvement
 
-### 4. Improve Product Performance Reporting
+Monitor average order value alongside order volume. This helps businesses distinguish between growth driven by more orders and growth driven by higher spending per order.
 
-Separate merchandise from postage, manual entries and other service-related adjustments.
+### Performance Monitoring
 
-This will provide a more accurate understanding of the products driving actual merchandise sales.
+Use the monthly trends dashboard to make sales performance easier to monitor and communicate.
 
-### 5. Review Product Revenue and Quantity Together
+## 11. Project Deliverables
 
-Consider both revenue and quantity when making product decisions.
+The project deliverables include:
 
-High-volume products may require different inventory strategies from products generating higher revenue per unit.
+- Original Online Retail II dataset reference.
+- Python/Jupyter Notebook containing the analytical workflow.
+- Data inspection and preparation work.
+- Cleaned and transformed analytical data, where included in the repository.
+- Monthly and annual revenue analysis.
+- Year-over-year performance analysis.
+- Order volume analysis.
+- Average order value analysis.
+- Seasonal sales analysis.
+- Product performance analysis.
+- Country performance analysis.
+- Python-based monthly sales trends dashboard.
+- Relevant charts and visualisations.
+- Business insights and recommendations.
+- Project documentation.
 
-### 6. Account for Trading Days
+## 12. Dataset and File Size Note
 
-Confirm the business operating calendar and account for non-trading days when analysing daily performance and preparing forecasts.
+The original Online Retail II workbook is relatively large. The dataset is available through the UCI Machine Learning Repository.
 
-### 7. Monitor Core Sales KPIs
+If the original workbook or processed dataset is too large for a normal GitHub browser upload, it does not need to be uploaded directly to the repository.
 
-Track the following measures regularly:
+Instead:
 
-- Total revenue.
-- Order volume.
-- Average Order Value.
-- Product performance.
-- Country performance.
-- Monthly revenue trends.
+- Provide the official UCI dataset link.
+- Include the notebook and analysis documentation.
+- Upload dashboard screenshots and relevant visualisations.
+- Include smaller processed outputs where practical.
+- Explain where to obtain the source dataset.
 
-These measures provide a broader view of sales performance and help identify changes that require attention.
+## 13. Project Limitations
 
-### 8. Improve Forecasting with More Data
+The analysis is based on historical transaction records and reflects the information available in the dataset.
 
-The forecasting exercise should be extended using more historical data and updated business records before being used for operational planning.
+Some limitations to consider include:
 
-## 11. Project Limitations
+- Historical performance does not guarantee future sales performance.
+- Missing or incomplete transaction information may affect some analysis.
+- Changes in sales may be influenced by factors not captured in the dataset.
+- Country-level and product-level comparisons depend on the quality and completeness of the recorded transactions.
+- Seasonal patterns identified in historical records should be interpreted in the context of the available observation period.
 
-The findings should be interpreted with the following limitations in mind:
+## 14. Conclusion
 
-- The dataset covers approximately one year, which is insufficient to confirm recurring annual seasonality across multiple years.
-- December 2011 is incomplete and ends on 9 December.
-- Missing CustomerID values were retained, limiting some forms of customer-level analysis.
-- Saturday closure is inferred from the transaction pattern and should be confirmed against actual business operating records.
-- Forecast evaluation was based on one 30-day testing period.
-- The forecast covers a historical period in 2011–2012 and is not a current business forecast.
-- Revenue does not represent profit because product costs, operating expenses and margins are not included in the dataset.
+This project demonstrates how Python can be used to analyse real-world retail transaction data and turn historical records into meaningful business insights.
 
-## 12. Conclusion
+By examining monthly and annual revenue, year-over-year performance, order volume, average order value, seasonal patterns, product performance and country-level sales activity, the project provides a structured view of how retail sales change over time.
 
-This project transformed raw online retail transaction data into a cleaned dataset suitable for business analysis.
+The Python-based monthly trends dashboard further supports the communication of sales performance and makes the analysis easier to interpret.
 
-Through exploratory data analysis, I examined overall sales performance, monthly revenue trends, order volume, average order value, weekday patterns, product performance and country contributions.
+Overall, the project demonstrates the application of data cleaning, transformation, exploratory data analysis, business performance measurement and data visualisation to support informed retail business decisions.
 
-The analysis identified the United Kingdom as the dominant revenue market, November 2011 as the strongest full month, and Saturday as a likely non-trading day.
+---
 
-The predictive analytics extension demonstrated how historical daily revenue and weekly seasonality can be used to build, evaluate and adjust a time-series forecasting model.
-
-Overall, the project demonstrates the value of combining data cleaning, exploratory analysis, visualisation and predictive analytics to generate insights that support better business decisions.
-
-
-### Requirements
-
-- Python 3
-- Jupyter Notebook
-- Pandas
-- NumPy
-- Matplotlib
-- Statsmodels
-- Openpyxl
-
-## 15. References
-
-Chen, D. (2015). *Online Retail Dataset*. UCI Machine Learning Repository.
-
-Dataset link:  
-https://archive.ics.uci.edu/dataset/352/online+retail
-
-**Project 1 — Online Retail Sales Performance Analysis**  
-**Roar Nigeria Hub | Data Analytics Capstone**
+**Project:** Year-over-Year Retail Sales Trends Analysis  
+**Programme:** TechQuest Capstone Project  
+**Dataset:** UCI Online Retail II  
+**Primary Technology:** Python  
+**Analysis Environment:** Jupyter Notebook  
+**Dashboard:** Python-based Monthly Sales Trends Dashboard  
+**Author:** Jane Chinyere
